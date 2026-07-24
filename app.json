@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "test-app",
-    "slug": "test-app",
+    "name": "Consolatio",
+    "slug": "consolatio",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,7 +9,11 @@
     "ios": {
       "supportsTablet": true
     },
+    "plugins": [
+      "expo-dev-client"
+    ],
     "android": {
+      "package": "com.consolatio.debug",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

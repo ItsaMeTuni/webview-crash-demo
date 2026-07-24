@@ -1,10 +1,25 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { WebView } from 'react-native-webview';
+
+const JS = `
+
+window.addEventListener('pagereveal', function(event) {
+  console.log('pagereveal', event);
+  console.log('skipping view transition');
+  event.viewTransition?.skip();
+});
+
+`;
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+      <WebView
+        source={{ uri: 'https://consolatio.com.br' }}
+        style={styles.webview}
+        injectedJavaScriptBeforeContentLoaded={JS}
+      />
       <StatusBar style="auto" />
     </View>
   );
@@ -13,8 +28,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  webview: {
+    flex: 1,
   },
 });
